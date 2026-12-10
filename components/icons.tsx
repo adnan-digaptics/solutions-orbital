@@ -31,6 +31,7 @@ import {
   LayoutTemplate,
 } from 'lucide-react';
 import { brandLogos, brandMonograms } from '@/lib/brand-logos';
+import { withBase } from '@/lib/base-path';
 
 const icons = {
   brain: BrainCircuit,
@@ -88,7 +89,7 @@ export function TechIcon({ name, size = 18 }: { name: string; size?: number }) {
       // eslint-disable-next-line @next/next/no-img-element
       <img
         className={logo.dark ? 'brand-logo brand-dark' : 'brand-logo'}
-        src={'/logos/' + logo.file + '.svg'}
+        src={withBase('/logos/' + logo.file + '.svg')}
         width={size}
         height={size}
         alt=""

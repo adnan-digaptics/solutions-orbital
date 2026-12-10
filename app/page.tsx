@@ -30,6 +30,7 @@ import { ArchitectureStack, CapabilitiesExplorer } from '@/components/home-inter
 import { TechIcon } from '@/components/icons';
 import { Visual } from '@/components/visuals';
 import { Photo } from '@/components/photo';
+import { withBase } from '@/lib/base-path';
 import { EngagementCards } from '@/components/company';
 
 const roadmap = [
@@ -206,7 +207,7 @@ export default function Home() {
           <div className="about-photo-wrap" data-reveal>
             <div className="about-image-frame">
               <Image
-                src="/images/engineering-team.jpg"
+                src={withBase('/images/engineering-team.jpg')}
                 alt="A software team reviewing system architecture on a wall display in a modern office"
                 width={1280}
                 height={720}

@@ -1,6 +1,14 @@
 import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
+/*
+ * GITHUB_PAGES=true builds a static export for
+ * https://adnan-digaptics.github.io/solutions-orbital/ (see .github/workflows/pages.yml).
+ * Otherwise the site builds as a normal Next.js server app.
+ */
+const isPages = process.env.GITHUB_PAGES === 'true';
+const repoBase = '/solutions-orbital';
+
+const serverConfig: NextConfig = {
   output: 'standalone',
   async redirects() {
     return [
@@ -18,4 +26,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const pagesConfig: NextConfig = {
+  output: 'export',
+  basePath: repoBase,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  env: { NEXT_PUBLIC_BASE_PATH: repoBase },
+};
+
+export default isPages ? pagesConfig : serverConfig;

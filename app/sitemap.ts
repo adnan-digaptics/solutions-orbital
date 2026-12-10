@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { services, industries, posts } from '@/lib/content';
 
+export const dynamic = 'force-static';
+
 const base = 'https://solutionsorbital.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { photos, type PhotoKey } from '@/lib/photos';
+import { withBase } from '@/lib/base-path';
 
 /** Responsive photograph with a fixed aspect ratio, brand tint and optional caption. */
 export function Photo({
@@ -21,7 +22,7 @@ export function Photo({
   return (
     <figure className={`photo ${className}`} style={{ aspectRatio: ratio }}>
       <Image
-        src={p.src}
+        src={withBase(p.src)}
         alt={p.alt}
         width={p.width}
         height={p.height}
