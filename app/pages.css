@@ -5882,3 +5882,99 @@ a.in-card:hover .in-card-more svg {
   background: transparent;
   overflow: hidden;
 }
+
+/* ---------- Footer: tablet and phone layout ---------- */
+
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+  /* Brand block becomes a full-width row across the top */
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .footer-grid > div:first-child p {
+    margin: 0;
+    max-width: 520px;
+  }
+  .footer-grid > div:first-child .text-link {
+    white-space: nowrap;
+  }
+  .footer-grid > div:not(:first-child) {
+    gap: 2px;
+  }
+  .footer-grid > div:not(:first-child) a:not(.logo):not(.text-link),
+  .footer-grid > div > span {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.35;
+  }
+  .footer-grid h3 {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .footer-grid > div:first-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .footer-grid > div:first-child p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* Company links flow into two short columns instead of one long list */
+  .footer-grid > div:nth-child(4) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-content: start;
+  }
+  .footer-grid > div:nth-child(4) h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding-top: 48px;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+  .footer-grid > div:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-grid > div:first-child p {
+    grid-row: auto;
+  }
+  .footer-grid > div:nth-child(4),
+  .footer-grid > div:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+  .footer-grid > div:not(:first-child) a:not(.logo):not(.text-link) {
+    font-size: 13px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .footer-bottom div {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+}
