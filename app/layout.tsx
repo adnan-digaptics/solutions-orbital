@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import './pages.css';
 import { Header, Footer, Motion, WhatsApp } from '@/components/site';
+import { withBase } from '@/lib/base-path';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
   },
   description:
     'Solutions Orbital designs, develops and scales custom software, web and mobile apps, AI and automation for ambitious businesses across Pakistan.',
+  icons: {
+    icon: { url: withBase('/favicon.svg'), type: 'image/svg+xml' },
+    apple: { url: withBase('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
+  },
   openGraph: {
     type: 'website',
     siteName: 'Solutions Orbital',

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#241a10"/>
+      <stop offset="1" stop-color="#120d08"/>
+    </linearGradient>
+    <linearGradient id="core" x1="24" y1="24" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffc247"/>
+      <stop offset="0.55" stop-color="#f26a1b"/>
+      <stop offset="1" stop-color="#ffb400"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#ffc247" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g fill="none" stroke-width="3.4" stroke-linecap="round">
+    <ellipse cx="32" cy="32" rx="22" ry="9.5" transform="rotate(-28 32 32)" stroke="#ffc247"/>
+    <ellipse cx="32" cy="32" rx="22" ry="9.5" transform="rotate(32 32 32)" stroke="#ffb400"/>
+  </g>
+  <circle cx="32" cy="32" r="7.5" fill="url(#core)"/>
+  <circle cx="48" cy="22" r="3.4" fill="#ffffff"/>
+</svg>
